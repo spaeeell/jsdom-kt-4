@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        .shrek {
+        .slider-thumb {
             width: 22px;
             height: 22px;
             border-radius: 50%;
@@ -40,8 +40,12 @@
             transform: translate(-50%, -50%);
         }
 
-        #box1 .fill,
-        #shrek1 {
+        #green-slider {
+            background: linear-gradient(90deg, #24b45d 0%, #e74c3c 100%);
+        }
+        
+        #green-slider .fill,
+        #green-thumb {
             background: #24b45d;
         }
 
@@ -54,12 +58,12 @@
             font-size: 14px;
         }
 
-        #box3 .fill,
-        #shrek3 {
+        #blue-slider .fill,
+        #blue-thumb {
             background: #007bff;
         }
 
-        #box3::before {
+        #blue-slider::before {
             content: '';
             position: absolute;
             width: 100%;
@@ -71,45 +75,46 @@
 
 <body>
     <div>
-        <div class="box" id="box1">
-            <div class="fill" id="fill1"></div>
-            <div class="shrek" id="shrek1"></div>
+        <div class="box" id="green-slider">
+            <div class="fill" id="green-fill"></div>
+            <div class="slider-thumb" id="green-thumb"></div>
         </div>
         <div class="nums"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
         </div>
     </div>
 
-    <div class="box" id="box3">
-        <div class="fill" id="fill3"></div>
-        <div class="shrek" id="shrek3"></div>
+    <div class="box" id="blue-slider">
+        <div class="fill" id="blue-fill"></div>
+        <div class="slider-thumb" id="blue-thumb"></div>
     </div>
 
     <script>
-        const shrek1 = document.getElementById('shrek1');
-        const box1 = document.getElementById('box1');
-        const fill1 = document.getElementById('fill1');
+        const greenThumb = document.getElementById('green-thumb');
+        const greenSlider = document.getElementById('green-slider');
+        const greenFill = document.getElementById('green-fill');
 
-        const shrek3 = document.getElementById('shrek3');
-        const box3 = document.getElementById('box3');
-        const fill3 = document.getElementById('fill3');
+        const blueThumb = document.getElementById('blue-thumb');
+        const blueSlider = document.getElementById('blue-slider');
+        const blueFill = document.getElementById('blue-fill');
 
-        function createSlider(shrek, box, fill, step = 0) {
+        function createSlider(thumb, slider, fill, step = 0) {
             function moveTo(event) {
-                const boxRect = box.getBoundingClientRect();
-                let x = event.clientX - boxRect.left;
-                let percent = (x / boxRect.width) * 100;
+                const sliderRect = slider.getBoundingClientRect();
+                let x = event.clientX - sliderRect.left;
+                let percent = (x / sliderRect.width) * 100;
 
                 if (step > 0) {
                     percent = Math.round(percent / step) * step;
                 }
 
                 if (percent > 100) percent = 100;
+                if (percent < 0) percent = 0;
 
-                shrek.style.left = percent + "%";
+                thumb.style.left = percent + "%";
                 fill.style.width = percent + "%";
             }
 
-            box.onmousedown = (event) => {
+            slider.onmousedown = (event) => {
                 event.preventDefault();
                 if (event.button !== 0) return;
 
@@ -128,8 +133,12 @@
             };
         }
 
-        createSlider(shrek1, box1, fill1, 0);
-        createSlider(shrek3, box3, fill3, 10);
+        createSlider(greenThumb, greenSlider, greenFill, 0);
+        createSlider(blueThumb, blueSlider, blueFill, 10);
+
+        // fill - Заливка  
+        // thumb - Кружок 
+        // slider - Слайдер 
     </script>
 </body>
 </html>
